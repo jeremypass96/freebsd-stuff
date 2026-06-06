@@ -12,4 +12,4 @@ For a minimal "git-lite" package "flavor" build, deselect the following configur
 <code>PERL</code>
 <code>SEND_EMAIL</code>
 
-These scripts use 'dialog' for dialog boxes, and for **some stupid idiotic reason**, the FreeBSD developers decided to remove dialog from the FreeBSD 15 base (why?). So, unfortunately, these scripts can only be used with FreeBSD *14.x* releases for now.
+FreeBSD 15 is not currently supported because dialog is no longer included in the base system.
