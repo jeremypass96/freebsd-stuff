@@ -46,21 +46,9 @@ if [ "$resp" = pkg ]; then
 	echo 'FreeBSD: { url: "pkg+https://pkg.FreeBSD.org/${ABI}/latest" }' >/usr/local/etc/pkg/repos/FreeBSD.conf
 	pkg update -f && pkg upgrade
 
-	# Add XLibre repository.
-	cat > /usr/local/etc/pkg/repos/XLibre.conf <<'EOF'
-XLibre: {
-        url: "https://api.cirrus-ci.com/v1/artifact/github/b-aaz/xlibre-ports/bins/bins/${ABI}",
-        mirror_type: "http",
-        enabled: yes
-}
-EOF
-	pkg update -f
-
 	chmod -R 755 /usr/local/etc/pkg
 	chmod a-x /usr/local/etc/pkg/repos/FreeBSD.conf
-	chmod a-x /usr/local/etc/pkg/repos/XLibre.conf
 	chmod go+r /usr/local/etc/pkg/repos/FreeBSD.conf
-	chmod go+r /usr/local/etc/pkg/repos/XLibre.conf
 
 	# Printer support.
 	# Check if the user plans to use a printer.
@@ -180,7 +168,7 @@ if [ "$resp" = ports ]; then
 	# Add XLibre overlay.
 	git -C /usr/local/ports-overlays clone https://github.com/b-aaz/xlibre-ports.git
 	cd /usr/local/ports-overlays/xlibre-ports
-	echo "OVERLAYS=$(pwd)/" >> /etc/make.conf
+	echo "OVERLAYS=$(pwd)/" >>/etc/make.conf
 
 	# Update ports tree.
 	git clone --depth 1 https://git.FreeBSD.org/ports.git -b 2026Q2 /usr/ports
