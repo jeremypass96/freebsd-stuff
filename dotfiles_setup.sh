@@ -88,7 +88,7 @@ chsh -s /usr/local/bin/zsh root
 bat --generate-config-file
 
 # Modify the configuration settings.
-sed -i '' 's/#--theme="TwoDark"/--theme="1337"'/g /root/.config/bat/config
+sed -i '' 's/#--theme="TwoDark"/--theme="ansi"'/g /root/.config/bat/config
 sed -i '' 's/#--italic-text=always/--italic-text=always'/g /root/.config/bat/config
 echo '--map-syntax "*.conf:INI"' >>/root/.config/bat/config
 echo '--map-syntax "config:INI"' >>/root/.config/bat/config
@@ -126,3 +126,11 @@ cp -rv /usr/share/skel/dot.config/alacritty/alacritty.toml /root/.config/alacrit
 mkdir /home/"$logged_in_user"/.config/alacritty
 cp -rv /home/"$logged_in_user"/freebsd-stuff/Dotfiles/config/alacritty/alacritty.toml /home/"$logged_in_user"/.config/alacritty
 chown -R "$logged_in_user":"$logged_in_user" /home/"$logged_in_user"/.config/alacritty
+
+# Configure kitty.
+mkdir -p /usr/share/skel/dot.config/kitty
+chmod 755 /usr/share/skel/dot.config/kitty
+cp -rv /home/"$logged_in_user"/freebsd-stuff/Dotfiles/config/kitty/*.conf /usr/share/skel/dot.config/kitty
+chmod go+r /usr/share/skel/dot.config/kitty
+mkdir -p /root/.config/kitty
+cp -rv /usr/share/skel/dot.config/kitty/*.conf /root/.config/kitty
