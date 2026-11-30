@@ -94,7 +94,7 @@ if [ "$resp" = pkg ]; then
 	sysrc linux_enable="YES" && service linux start
 
 	# Install packages.
-	pkg install -y bash sudo xlibre-minimal xlibre-drivers xbitmaps xorg-fonts xorg-libraries noto-basic noto-emoji mate parole xfburn qt5ct qt5-style-plugins ulauncher webfonts vim zsh ohmyzsh fastfetch pfetch octopkg lightdm slick-greeter mp4v2 skeuos-gtk-themes papirus-icon-theme numlockx automount fusefs-simple-mtpfs unix2dos smartmontools ubuntu-font webfonts droid-fonts-ttf materialdesign-ttf roboto-fonts-ttf xdg-user-dirs duf btop colorize freedesktop-sound-theme rkhunter chkrootkit topgrade bat fd-find lsd nerd-fonts-hurmit wcurl linux-brave
+	pkg install -y bash sudo xlibre-minimal xlibre-drivers xbitmaps xorg-fonts xorg-libraries noto-basic noto-emoji mate parole xfburn qt5ct qt5-style-plugins ulauncher webfonts helix zsh ohmyzsh fastfetch octopkg lightdm slick-greeter mp4v2 skeuos-gtk-themes papirus-icon-theme numlockx automount fusefs-simple-mtpfs unix2dos smartmontools ubuntu-font webfonts droid-fonts-ttf materialdesign-ttf roboto-fonts-ttf xdg-user-dirs duf btop colorize freedesktop-sound-theme rkhunter chkrootkit topgrade bat fd-find lsd nerd-fonts-hurmit wcurl linux-brave
 
 	# Fix Linuxulator permissions.
 	chmod 755 /compat
@@ -272,11 +272,10 @@ if [ "$resp" = ports ]; then
 	# Install Ports.
 	install_port_pm shells/bash
 	install_port_pm security/sudo
-	install_port_pm editors/vim
+	install_port_pm editors/helix
 	install_port_pm shells/zsh
 	install_port_pm shells/ohmyzsh
 	install_port_pm sysutils/fastfetch
-	install_port_pm sysutils/pfetch
 	install_port_pm x11/xlibre-minimal
 	install_port_pm x11/xlibre-drivers
 	install_port_pm x11/xbitmaps
