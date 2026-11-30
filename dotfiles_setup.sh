@@ -69,11 +69,9 @@ mkdir -p /home/"$logged_in_user"/.config/lsd
 cp -v /home/"$logged_in_user"/freebsd-stuff/Dotfiles/config/lsd/config.yaml /home/"$logged_in_user"/.config/lsd
 mkdir -p /root/.config/lsd
 cp -v /home/"$logged_in_user"/freebsd-stuff/Dotfiles/config/lsd/config.yaml /root/.config/lsd
-mkdir -p /usr/share/skel/dot.config/lsd
-chmod 755 /usr/share/skel/dot.config/lsd
+mkdir -p /usr/share/skel/dot.config/lsd && chmod 755 /usr/share/skel/dot.config/lsd
 cp -v /home/"$logged_in_user"/freebsd-stuff/Dotfiles/config/lsd/config.yaml /usr/share/skel/dot.config/lsd
-chmod go+r /usr/share/skel/dot.config/lsd
-chown -R "$logged_in_user":"$logged_in_user" /home/"$logged_in_user"/.config/lsd
+chmod go+r /usr/share/skel/dot.config/lsd && chown -R "$logged_in_user":"$logged_in_user" /home/"$logged_in_user"/.config/lsd
 
 # Copy over custom Oh My Zsh theme.
 cp -v /home/"$logged_in_user"/freebsd-stuff/jpassarelli.zsh-theme /usr/local/share/ohmyzsh/custom/themes
@@ -83,31 +81,17 @@ chmod go+r /usr/local/share/ohmyzsh/custom/themes/jpassarelli.zsh-theme
 chsh -s /usr/local/bin/zsh root
 
 # Configure bat, a nicer and prettier cat clone.
-
-# Generate initial configuration file for bat (this script is running as root, remember?)
-bat --generate-config-file
-
-# Modify the configuration settings.
-sed -i '' 's/#--theme="TwoDark"/--theme="ansi"'/g /root/.config/bat/config
-sed -i '' 's/#--italic-text=always/--italic-text=always'/g /root/.config/bat/config
-echo '--map-syntax "*.conf:INI"' >>/root/.config/bat/config
-echo '--map-syntax "config:INI"' >>/root/.config/bat/config
-
-# Copy the user configuration to /usr/share/skel so new users get the same setup.
-mkdir -p /usr/share/skel/dot.config/bat
-cp -v /root/.config/bat/config /usr/share/skel/dot.config/bat
-chmod go+r /usr/share/skel/dot.config/bat
-
-# Copy root's configuration to the user's configuration.
-mkdir -p /home/"$logged_in_user"/.config/bat
-cp -v /root/.config/bat/config /home/"$logged_in_user"/.config/bat/config
-chown -R "$logged_in_user":"$logged_in_user" /home/"$logged_in_user"/.config/bat/config
-
-echo "Bat syntax highlighter has been configured with the '1337' theme for both your user and root."
+mkdir -pv /usr/local/etc/bat && chmod 755 /usr/local/etc/bat
+cp -v "$PWD"/Dotfiles/config/bat/config /usr/local/etc/bat/config
+chmod go+r /usr/local/etc/bat/config
+mkdir -pv /usr/local/etc/bat/themes && chmod 755 /usr/local/etc/bat/themes
+wget -P /usr/local/etc/bat/themes https://github.com/catppuccin/bat/raw/main/themes/Catppuccin%20Mocha.tmTheme
+chmod go+r /usr/local/etc/bat/themes/Catppuccin\ Mocha.tmTheme
+bat cache --build
+echo "Bat syntax highlighter has been configured with the 'Catppuccin Mocha' theme for both your user and root."
 
 # Configure Helix text editor.
-mkdir -p /usr/share/skel/dot.config/helix
-chmood 755 /usr/share/skel/dot.config/helix
+mkdir -p /usr/share/skel/dot.config/helix && chmood 755 /usr/share/skel/dot.config/helix
 cp -rv /home/"$logged_in_user"/freebsd-stuff/Dotfiles/config/helix/*.toml /usr/share/skel/dot.config/helix
 chmod go+r /usr/share/skel/dot.config/helix/*.toml
 mkdir -p /root/.config/helix
@@ -116,21 +100,12 @@ mkdir /home/"$logged_in_user"/.config/helix
 cp -rv /home/"$logged_in_user"/freebsd-stuff/Dotfiles/config/helix/*.toml /home/"$logged_in_user"/.config/helix
 chown -R "$logged_in_user":"$logged_in_user" /home/"$logged_in_user"/.config/helix
 
-# Configure Alacritty.
-mkdir -p /usr/share/skel/dot.config/alacritty
-chmod 755 /usr/share/skel/dot.config/alacritty
-cp -rv /home/"$logged_in_user"/freebsd-stuff/Dotfiles/config/alacritty/alacritty.toml /usr/share/skel/dot.config/alacritty
-chmod go+r /usr/share/skel/dot.config/alacritty
-mkdir -p /root/.config/alacritty
-cp -rv /usr/share/skel/dot.config/alacritty/alacritty.toml /root/.config/alacritty
-mkdir /home/"$logged_in_user"/.config/alacritty
-cp -rv /home/"$logged_in_user"/freebsd-stuff/Dotfiles/config/alacritty/alacritty.toml /home/"$logged_in_user"/.config/alacritty
-chown -R "$logged_in_user":"$logged_in_user" /home/"$logged_in_user"/.config/alacritty
-
 # Configure kitty.
-mkdir -p /usr/share/skel/dot.config/kitty
-chmod 755 /usr/share/skel/dot.config/kitty
+mkdir -p /usr/share/skel/dot.config/kitty && chmod 755 /usr/share/skel/dot.config/kitty
 cp -rv /home/"$logged_in_user"/freebsd-stuff/Dotfiles/config/kitty/*.conf /usr/share/skel/dot.config/kitty
 chmod go+r /usr/share/skel/dot.config/kitty
 mkdir -p /root/.config/kitty
 cp -rv /usr/share/skel/dot.config/kitty/*.conf /root/.config/kitty
+mkdir /home/"$logged_in_user"/.config/kitty
+cp -rv /home/"$logged_in_user"/freebsd-stuff/Dotfiles/config/kitty/*.conf /home/"$logged_in_user"/.config/kitty/*.conf
+chown -R "$logged_in_user":"$logged_in_user" /home/"$logged_in_user"/.config/kitty
